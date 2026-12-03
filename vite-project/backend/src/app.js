@@ -15,6 +15,9 @@ const apolloServer = new ApolloServer({
 const app = express()
 app.use(bodyParser.json())
 app.use(cors())
+postsRoutes(app)
+userRoutes(app)
+eventRoutes(app)
 apolloServer.start().then(() =>
   app.use(
     '/graphql',
@@ -26,5 +29,6 @@ apolloServer.start().then(() =>
     }),
   ),
 )
+
 export { app }
 

@@ -4,9 +4,10 @@ import PropTypes from 'prop-types'
 const queryClient = new QueryClient()
 import { ApolloProvider } from '@apollo/client/react/index.js'
 import { ApolloClient, InMemoryCache } from '@apollo/client/core/index.js'
+import { HttpLink } from '@apollo/client/link/http/index.js'
 import { HelmetProvider } from 'react-helmet-async'
 const apolloClient = new ApolloClient({
-  uri: import.meta.env.VITE_GRAPHQL_URL,
+  link: new HttpLink({ uri: import.meta.env.VITE_GRAPHQL_URL }),
   cache: new InMemoryCache(),
 })
 export function App({ children }) {
@@ -23,5 +24,7 @@ export function App({ children }) {
 App.propTypes = {
   children: PropTypes.element.isRequired,
 }
+
+
 
 
